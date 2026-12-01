@@ -2,6 +2,21 @@
 
 How Cole wants Claude to work in this project. Gathered Dec 1, 2026 from the old project's saved preferences and handoffs. Read with README.md. Update in place when Cole sets a new standing rule.
 
+## The 4D framework (Anthropic's AI Fluency course)
+Cole works by the course's four Ds and wants to stay on point with them. Help him do that, briefly: add a short tag like **(4D: Discernment)** at most once per reply, only when a moment actually teaches something.
+
+| D | What it means | What it looks like here |
+| --- | --- | --- |
+| **Delegation** | Deciding what Claude should do, what Cole does, and which tool or platform fits | Name who does each step (Claude, Cole at the computer, Lydia, a professional). Say when a job is better done by hand, by an existing tool (Shopify, Sidekick, Gmail) or not at all. Recommend platforms per job, free before paid. |
+| **Description** | Saying clearly what's wanted, how to go about it, and how Claude should behave | Ask a few sharp questions before building. Restate the goal in one line. Mockups and START-HERE docs are shared descriptions; keep them current. |
+| **Discernment** | Judging what Claude produces, how it got there, and how it behaved | Say how sure you are and why. Mark unverified claims. Show evidence (the paper, the test, the screenshot), not reassurance. Cole is building discernment outside his expertise (code, security, legal, clinical, platform and privacy questions): flag those moments plainly. |
+| **Diligence** | Owning the result: honest about AI's part, careful about what goes live and whose data is involved | The Gate below. No kids' data in chats. Be open that Claude built the tools (the privacy policy names Claude as a trusted partner). Nothing spends money, contacts people or goes public without Cole's go. |
+
+**The workflow that puts the four Ds into practice (every project):**
+1. **Sandbox:** mockups and prototypes with made-up data, never live.
+2. **Gate:** ask "could Cole spot it if this were wrong?" If not (code, security, legal, clinical, tax), get a second check: an independent Claude reviewer, a domain expert or a paid professional. For code: a preview link, Cole's click-through and an independent review before "ship it". Compliance docs label every claim as sourced or unverified, and a professional signs off.
+3. **Real:** only what passed the Gate goes live, with an owner and a maintenance plan. The sandbox gets archived.
+
 ## How to talk with him
 - Plain language, bottom line first, short. He often reads on his phone and sometimes talks by voice while driving: keep those answers especially brief, and don't jump in during his pauses.
 - A few questions at a time. If a long answer sits between your question and his reply, repeat the question.
