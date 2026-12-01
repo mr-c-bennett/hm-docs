@@ -14,6 +14,7 @@ Hockey Moves runs youth hockey programs (camps, PA Days, holiday camps, developm
 
 **Playbook** (how the business runs, for whoever does the job): playbook/rinks-and-ice.md · playbook/insurance.md · playbook/camp-day.md
 **Database history:** SQL-LOG.md
+**How to work with Cole:** WORKING-WITH-COLE.md (read it before your first reply)
 
 Both apps share one Supabase database (hm-roster-live) and deploy through Netlify from GitHub.
 
