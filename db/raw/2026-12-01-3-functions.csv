@@ -1,0 +1,196 @@
+kind,name,detail
+function,can_manage_ice,
+function,can_see_player,pid uuid
+function,can_see_program,pid uuid
+function,can_see_registration,rid uuid
+function,can_view_contract,pid uuid
+function,has_camper_access,
+function,hm_ad_sync_status,
+function,hm_add_cost,"p_lead uuid, p_source text, p_spent_on date, p_amount numeric, p_note text"
+function,hm_add_programs,p_items jsonb
+function,hm_admin_log,
+function,hm_admin_stamp,
+function,hm_ads_sync,"p_from date, p_to date"
+function,hm_birth_year,"raw text, ref date, momentum boolean, OUT yr integer, OUT estimated boolean, OUT flag text"
+function,hm_booking_from_pay,
+function,hm_booking_paper,bid uuid
+function,hm_booking_rules,
+function,hm_child_key,"p_first text, p_last text, p_year integer"
+function,hm_clean,t text
+function,hm_coach_directory,
+function,hm_contract_needs_update,"cid uuid, note text"
+function,hm_contract_stamp,
+function,hm_date,t text
+function,hm_default_schedule,t text
+function,hm_delete_cost,p_id uuid
+function,hm_doc_stamp,
+function,hm_final_player,pid uuid
+function,hm_fix_contact,"reg_id uuid, field text, value text"
+function,hm_goalie_pool,
+function,hm_helper_stamp,
+function,hm_iplay_ingest,"p_year text, p_as_of text, p_message_id text, p_rows jsonb"
+function,hm_iplay_manual_stamp,
+function,hm_iplay_report_links,
+function,hm_item_done,"p_id uuid, p_done boolean, p_at timestamp with time zone"
+function,hm_items_seen,p_player uuid
+function,hm_keep_move,
+function,hm_kid_history,
+function,hm_letters,t text
+function,hm_level,t text
+function,hm_lineup_stamp,
+function,hm_link_sessions,
+function,hm_list_costs,"p_from date, p_to date"
+function,hm_log_error,"p_app text, p_version text, p_message text, p_stack text, p_place text, p_device text"
+function,hm_mark_attendance,"p_rid uuid, p_day date, p_action text, p_at timestamp with time zone, p_device text"
+function,hm_mark_refunded,"rid uuid, note text"
+function,hm_marketing_summary,"p_from date, p_to date"
+function,hm_medical,t text
+function,hm_momentum_pool,
+function,hm_month,m text
+function,hm_move_registrations,"p_ids uuid[], p_to uuid, p_note text"
+function,hm_note_author,
+function,hm_notify_error,p_id uuid
+function,hm_notify_flush,
+function,hm_notify_ping,"p_kind text, p_rid uuid"
+function,hm_parent_sizes,
+function,hm_partner_org,
+function,hm_pay_from_booking,
+function,hm_payment_stamp,
+function,hm_payments_owed,
+function,hm_phone,t text
+function,hm_pick_stamp,
+function,hm_post_note,"p_player uuid, p_reg uuid, p_body text, p_tags uuid[], p_follow boolean"
+function,hm_program_ice,
+function,hm_program_kind,t text
+function,hm_program_lineup_stamp,
+function,hm_program_sales,
+function,hm_programs_fill_dates,
+function,hm_programs_fill_schedule,
+function,hm_programs_link,
+function,hm_reg_follow_merge,
+function,hm_registration_notify,
+function,hm_review_document,"doc uuid, approve boolean, note text"
+function,hm_rink_key,
+function,hm_sale_source,"p_landing text, p_ref text, p_source_name text"
+function,hm_same_kid,"s registrations, r registrations"
+function,hm_same_program,"a uuid, b uuid"
+function,hm_save_push_device,"p_endpoint text, p_p256dh text, p_auth text, p_app text, p_ua text"
+function,hm_set_ad_match,"p_key text, p_leads uuid[], p_shares numeric[]"
+function,hm_set_coach_access,"target uuid, pid uuid, turn_on boolean"
+function,hm_set_fa_interest,want boolean
+function,hm_set_ice,"pid uuid, what text, value text, fname text"
+function,hm_set_ice_mismatch,"pid uuid, note text"
+function,hm_set_my_home_address,p_address text
+function,hm_set_my_photo,p_path text
+function,hm_sheet_copy_follows,
+function,hm_sig_stamp,
+function,hm_skip_non_hm_spend,
+function,hm_staff_approval,
+function,hm_staff_extras,
+function,hm_staff_guard,
+function,hm_staffing_note,
+function,hm_sync_booking,bid uuid
+function,hm_sync_from_booking,
+function,hm_sync_from_contract,
+function,hm_sync_from_link,
+function,hm_tag_author,
+function,hm_taggable,p_player uuid
+function,hm_team_contacts,
+function,hm_title_dates,"t text, ref date, OUT d1 date, OUT d2 date"
+function,hm_title_key,t text
+function,hm_title_time_plan,t text
+function,hm_town,t text
+function,hm_undo_move,p_ids uuid[]
+function,hm_update_my_profile,"p_phone text, p_emergency_name text, p_emergency_phone text, p_etransfer_email text, p_etransfer_name text, p_handles text"
+function,hm_url_decode,t text
+function,hm_user_sees_player,"p_user uuid, p_player uuid"
+function,hm_waiver_admin,
+function,hm_waiver_board,p_on date
+function,hm_waiver_due,"p_on date, p_cap integer"
+function,hm_waiver_flags,
+function,hm_waiver_sent,p_sent jsonb
+function,hm_waiver_status,"p_email text, p_kids jsonb, p_product text, p_on date"
+function,is_admin,
+function,is_head_coach,
+function,is_momentum_builder,
+function,my_org,
+function,rls_auto_enable,
+trigger,hm_admin_log,admin_inbox AFTER UPDATE
+trigger,hm_admin_log,rinks AFTER UPDATE
+trigger,hm_admin_log,program_plans AFTER UPDATE
+trigger,hm_admin_log,cost_settings AFTER UPDATE
+trigger,hm_admin_log,rink_applications AFTER UPDATE
+trigger,hm_admin_log,booking_products AFTER UPDATE
+trigger,hm_admin_log,seasons AFTER UPDATE
+trigger,hm_admin_log,ice_contracts AFTER UPDATE
+trigger,hm_admin_log,ice_bookings AFTER UPDATE
+trigger,hm_admin_log,ice_payments AFTER UPDATE
+trigger,hm_admin_stamp,rinks BEFORE INSERT
+trigger,hm_admin_stamp,admin_inbox BEFORE UPDATE
+trigger,hm_admin_stamp,admin_inbox BEFORE INSERT
+trigger,hm_admin_stamp,ice_payments BEFORE UPDATE
+trigger,hm_admin_stamp,program_plans BEFORE INSERT
+trigger,hm_admin_stamp,program_plans BEFORE UPDATE
+trigger,hm_admin_stamp,ice_payments BEFORE INSERT
+trigger,hm_admin_stamp,booking_products BEFORE INSERT
+trigger,hm_admin_stamp,booking_products BEFORE UPDATE
+trigger,hm_admin_stamp,cost_settings BEFORE INSERT
+trigger,hm_admin_stamp,cost_settings BEFORE UPDATE
+trigger,hm_admin_stamp,ice_contracts BEFORE UPDATE
+trigger,hm_admin_stamp,ice_contracts BEFORE INSERT
+trigger,hm_admin_stamp,ice_bookings BEFORE UPDATE
+trigger,hm_admin_stamp,ice_bookings BEFORE INSERT
+trigger,hm_admin_stamp,rink_applications BEFORE UPDATE
+trigger,hm_admin_stamp,rink_applications BEFORE INSERT
+trigger,hm_admin_stamp,seasons BEFORE UPDATE
+trigger,hm_admin_stamp,seasons BEFORE INSERT
+trigger,hm_admin_stamp,rinks BEFORE UPDATE
+trigger,hm_booking_from_pay,ice_payments AFTER UPDATE
+trigger,hm_booking_rules,ice_bookings BEFORE INSERT
+trigger,hm_booking_rules,ice_bookings BEFORE UPDATE
+trigger,hm_contract_stamp,ice_contracts BEFORE UPDATE
+trigger,hm_contract_stamp,ice_contracts BEFORE INSERT
+trigger,hm_doc_stamp,staff_documents BEFORE INSERT
+trigger,hm_helper_stamp,program_helpers BEFORE INSERT
+trigger,hm_iplay_manual_stamp,iplay_manual BEFORE UPDATE
+trigger,hm_iplay_manual_stamp,iplay_manual BEFORE INSERT
+trigger,hm_keep_move,registrations BEFORE UPDATE
+trigger,hm_lineup_stamp,lineup BEFORE INSERT
+trigger,hm_lineup_stamp,lineup BEFORE UPDATE
+trigger,hm_note_author,player_notes BEFORE INSERT
+trigger,hm_pay_from_booking,ice_bookings AFTER UPDATE
+trigger,hm_pay_from_booking,ice_bookings AFTER INSERT
+trigger,hm_payment_stamp,ice_payments BEFORE UPDATE
+trigger,hm_payment_stamp,ice_payments BEFORE INSERT
+trigger,hm_pick_stamp,momentum_picks BEFORE INSERT
+trigger,hm_pick_stamp,momentum_picks BEFORE UPDATE
+trigger,hm_program_lineup_stamp,program_lineup BEFORE INSERT
+trigger,hm_program_lineup_stamp,program_lineup BEFORE UPDATE
+trigger,hm_programs_fill_dates,programs BEFORE INSERT
+trigger,hm_programs_fill_dates,programs BEFORE UPDATE
+trigger,hm_programs_fill_schedule,programs BEFORE INSERT
+trigger,hm_programs_fill_schedule,programs BEFORE UPDATE
+trigger,hm_programs_link,programs AFTER INSERT
+trigger,hm_programs_link,programs AFTER UPDATE
+trigger,hm_reg_follow_merge,registrations BEFORE UPDATE
+trigger,hm_reg_follow_merge,registrations BEFORE INSERT
+trigger,hm_registration_notify,registrations AFTER UPDATE
+trigger,hm_registration_notify,registrations AFTER INSERT
+trigger,hm_rink_key,rinks BEFORE UPDATE
+trigger,hm_rink_key,rinks BEFORE INSERT
+trigger,hm_sheet_copy_follows,registrations AFTER UPDATE
+trigger,hm_sig_stamp,agreement_signatures BEFORE INSERT
+trigger,hm_skip_non_hm_spend,ad_spend_daily BEFORE INSERT
+trigger,hm_skip_non_hm_spend,ad_spend_daily BEFORE UPDATE
+trigger,hm_staff_approval,staff BEFORE UPDATE
+trigger,hm_staff_guard,staff BEFORE UPDATE
+trigger,hm_staffing_note,program_access AFTER DELETE
+trigger,hm_staffing_note,program_access AFTER INSERT
+trigger,hm_sync_from_booking,ice_bookings AFTER INSERT
+trigger,hm_sync_from_booking,ice_bookings AFTER UPDATE
+trigger,hm_sync_from_contract,ice_contracts AFTER UPDATE
+trigger,hm_sync_from_contract,ice_contracts AFTER INSERT
+trigger,hm_sync_from_link,ice_booking_programs AFTER UPDATE
+trigger,hm_sync_from_link,ice_booking_programs AFTER DELETE
+trigger,hm_sync_from_link,ice_booking_programs AFTER INSERT
+trigger,hm_tag_author,player_tags BEFORE INSERT

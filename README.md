@@ -13,7 +13,7 @@ Hockey Moves runs youth hockey programs (camps, PA Days, holiday camps, developm
 | Business: MOMENTUM, ads, money, agreements, policies | — | — | business/START-HERE.md |
 
 **Playbook** (how the business runs, for whoever does the job): playbook/rinks-and-ice.md · playbook/insurance.md · playbook/camp-day.md
-**Database history:** SQL-LOG.md
+**Database:** db/schema-2026-12-01.md (current structure, access rules, functions) · SQL-LOG.md (history)
 **How to work with Cole:** WORKING-WITH-COLE.md (read it before your first reply)
 
 Both apps share one Supabase database (hm-roster-live) and deploy through Netlify from GitHub.
@@ -34,7 +34,7 @@ Both apps share one Supabase database (hm-roster-live) and deploy through Netlif
 - **Archive:** the old Claude project "Hockey Moves Digital" keeps every earlier doc, plan and handoff. Each START-HERE lists the archive docs it came from. Look there for detail; don't copy old docs back here.
 
 ## At the computer (open items from the Dec 1 clean-up)
-- Export the database's current structure from Supabase; then the old SQL files can go (SQL-LOG.md).
+- ~~Export the database's current structure~~ Done Dec 1: db/schema-2026-12-01.md. Row-level security and private buckets checked the same day. The old SQL files can go (SQL-LOG.md).
 - Copy the live Gmail scripts and Supabase functions into this repo (folder `scripts/`).
 - Set up the private "HM Finance" folder in the info@ Drive.
 - Move Jake's signature to private storage.
