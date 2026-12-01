@@ -34,7 +34,7 @@ Both apps share one Supabase database (hm-roster-live) and deploy through Netlif
 - **Archive:** the old Claude project "Hockey Moves Digital" keeps every earlier doc, plan and handoff. Each START-HERE lists the archive docs it came from. Look there for detail; don't copy old docs back here.
 
 ## At the computer (open items from the Dec 1 clean-up)
-- ~~Export the database's current structure~~ Done Dec 1: db/schema-2026-12-01.md. Next: run its read-only check query (row-level security on the tables with no rules, storage buckets), then the old SQL files can go (SQL-LOG.md).
+- ~~Export the database's current structure~~ Done Dec 1: db/schema-2026-12-01.md. Row-level security and private buckets checked the same day. The old SQL files can go (SQL-LOG.md).
 - Copy the live Gmail scripts and Supabase functions into this repo (folder `scripts/`).
 - Set up the private "HM Finance" folder in the info@ Drive.
 - Move Jake's signature to private storage.
