@@ -1,0 +1,39 @@
+# Hockey Moves · START HERE
+
+Every chat in the Hockey Moves Manager project reads this first, then the START-HERE for its piece. Updated Dec 1, 2026.
+
+Hockey Moves runs youth hockey programs (camps, PA Days, holiday camps, development, MOMENTUM spring teams) at rented rinks across central Ontario. The partners are Cole (designs and tests the tools), Lydia (ice and paperwork), Jake (head coach, MOMENTUM, go/no-go on programs) and Anna (moving into coaching). Aiden is the second head coach.
+
+## The pieces
+| Piece | Live | Code | Read first |
+| --- | --- | --- | --- |
+| Coaches app (HM Roster) | coach.hockeymoves.ca | GitHub mr-c-bennett/hm-roster | roster/START-HERE.md |
+| Admin panel | admin.hockeymoves.ca | GitHub mr-c-bennett/hm-admin | admin/START-HERE.md |
+| Registration form + iPlay waiver | Shopify program pages | Shopify theme snippet (not in GitHub yet) | registration/START-HERE.md |
+| Business: MOMENTUM, ads, money, agreements, policies | — | — | business/START-HERE.md |
+
+**Playbook** (how the business runs, for whoever does the job): playbook/rinks-and-ice.md · playbook/insurance.md · playbook/camp-day.md
+**Database history:** SQL-LOG.md
+
+Both apps share one Supabase database (hm-roster-live) and deploy through Netlify from GitHub.
+
+## Rules that apply everywhere
+- Kids' and families' data stays out of Claude chats: counts, towns and dates only. Never put rink papers or family data in a repo.
+- Anything the public website calls without signing in needs an explicit grant.
+- Don't change hm_program_ice(), hm_goalie_pool(), hm_payments_owed() or hm_staff_extras() without checking the coaches app.
+- All rink paperwork goes through info@hockeymoves.ca.
+- Code ships only after a preview link, Cole's click-through and an independent review, then Cole says "ship it". Say whether a link is preview or live. Cole runs all SQL.
+- Anything that spends money, contacts people or goes public needs Cole's explicit go.
+- Push back when an idea adds complexity without solving a real problem.
+
+## How docs are kept
+- This repo (mr-c-bennett/hm-docs, private, never hosted) holds the working docs.
+- One START-HERE per piece, updated in place. No new dated status files.
+- A plan that replaces another says so, and the old one is removed.
+- **Archive:** the old Claude project "Hockey Moves Digital" keeps every earlier doc, plan and handoff. Each START-HERE lists the archive docs it came from. Look there for detail; don't copy old docs back here.
+
+## At the computer (open items from the Dec 1 clean-up)
+- Export the database's current structure from Supabase; then the old SQL files can go (SQL-LOG.md).
+- Copy the live Gmail scripts and Supabase functions into this repo (folder `scripts/`).
+- Set up the private "HM Finance" folder in the info@ Drive.
+- Move Jake's signature to private storage.
