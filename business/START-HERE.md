@@ -22,10 +22,29 @@ Four things: **customers** (marketing; Jake's relationships with parents), **ice
 - Parked: MOMENTUM interest form; girls' team page once a coach is confirmed.
 
 ## Ads and marketing
-- Meta ads run from Hockey Moves' own Business account. Spend syncs into the admin panel's Marketing tab every morning (function ad-spend). Every ad carries a program code so spend matches programs.
-- Sale sources recorded since Nov 8, 2026; a 30-day first-click cookie since Nov 25 (registration/START-HERE.md).
+- Meta ads run from Hockey Moves' own Business account. Spend imports into Supabase daily at 7:23 am (function ad-spend) and shows in the admin panel's Marketing tab. Every ad link carries a utm_campaign code so spend matches programs; last season's spend is all matched. Marketing tab fixes belong to the admin panel (admin/START-HERE.md).
+- Great Blue Therapy spend is kept out of HM ad data (Nov 24; a database trigger blocks it).
+- Sale sources recorded since Nov 8, 2026, and Meta return counts from Nov 8 onward (Nov 25). A 30-day first-click cookie since Nov 25 (registration/START-HERE.md).
 - Google Ads: connect its spend when the summer programs launch, not before.
-- Email (Shopify Messaging) is free under 10,000 a month; text costs are typed into the panel from the Shopify bill.
+- Email and texts go through Shopify Messaging (Nov 25). Email is free under 10,000 a month; text costs are typed into the panel from the Shopify bill.
+
+### Christmas camps campaign (Dec 2026)
+- **Live since Nov 26:** "HM | Christmas Camps | Dec 2026 | Sales", 8 ads (a video and a still per town): Alliston, Elmvale and Seguin+Parry Sound at $8/day each, Gravenhurst at $4/day. Campaign cap $1,000; ends Dec 27, 11:59 pm. Product tiles off. Links carry utm_campaign=xmas26-<town>, already matched to programs in Supabase.
+- Two older ad drafts sit unpublished on purpose.
+- **Rules (Nov 26):** the $1,000 cap stands. No moving money between towns before Dec 6; after that Claude suggests and Cole or Anna decides. Give each town a real try: pausing at $75 with no sales is a guide, not a rule.
+- **Next:** Dec 10 go/no-go on Seguin and Alliston (registrations vs ads). Dec 14 raise Alliston, Seguin and Elmvale to $12/day. Dec 21 last-call copy; Cole approves before the swap. After Dec 27, results review per town.
+- **Check-ins** (Dec 3, 7, 10, 14, 17, 21) were scheduled in the old chat and need Cole's Mac awake with the Claude app open. Recreate them in this project if the old chat is retired.
+- **Open:** how check-ins should get the numbers (keep the Mac awake, give Claude read access to the Supabase ad data, or a paid Meta connector). The Elmvale still ad has Meta's "Website summaries" on (shows a 5.0/5 rating): keep it or replace the ad?
+- The Christmas ad plan's budget section is out of date; the $1,000 cap wins.
+
+### Meta Ads Manager gotchas
+- Ad sets made with "Quick duplicate" fail on publish with "link field is required". Copy an already-published ad into the ad set, then edit it.
+- Opening a live ad can create Meta's own unpublished edits. Undo with More > Revert on that ad. Never use "Discard drafts": it also wipes the older drafts.
+- Meta turns product tiles back on when an ad's media changes. Check after every edit.
+- URL field: triple-click, cmd+A, Delete, then type. Set end dates with the calendar picker.
+- The media library asks for a 2FA code on Cole's phone; upload through the ad editor's media picker instead.
+- If spend looks flat, check ad_sync_runs: Meta locked the developer account Nov 18–24 and the import stopped silently.
+- The Supabase SQL Editor shows only the last statement's result.
 - **Parked to January:** customer value and ad payback. Judge ads by each family's lifetime value (first source → every later registration), with return rates calculated live from the data, never hard-coded. Last measured: 41% of the 2024–25 families returned.
 - Spend decisions involve all four partners.
 
@@ -47,4 +66,4 @@ Four things: **customers** (marketing; Jake's relationships with parents), **ice
 - Where to grow next: the market opportunities log in the old project.
 
 ## Sources (old project "Hockey Moves Digital")
-claude/hm-business-considerations.md · claude/hm-momentum-2027.md · claude/hm-momentum-sales-plan.md · claude/hm-momentum-season-plan.md · claude/hm-momentum-invites.md · claude/hm-ad-spend.md · claude/hm-customer-value-brief.md (+ admin answers) · claude/hm-market-opportunities.md · claude/PM-BOARD.md · the handover Doc "Hockey Moves Digital: How It All Works" (claude.ai/artifact/2cvRXFg4vVbdtswzJNKDr2)
+claude/hm-business-considerations.md · claude/hm-momentum-2027.md · claude/hm-momentum-sales-plan.md · claude/hm-momentum-season-plan.md · claude/hm-momentum-invites.md · claude/hm-ad-spend.md (setup + fixes) · claude/code/hm-ad-match-2.sql, hm-ad-match-3.sql, hm-marketing-check.sql · claude/hm-first-click.md · claude/hm-customer-value-brief.md (+ admin answers) · claude/hm-market-opportunities.md · claude/PM-BOARD.md · the Christmas ad plan (claude.ai/artifact/VAq8Cou1KMsrWpdLV2y7qp) · the "Hockey Moves Digital" chat carry-over on Meta ads (Dec 1, 2026) · the handover Doc "Hockey Moves Digital: How It All Works" (claude.ai/artifact/2cvRXFg4vVbdtswzJNKDr2)
