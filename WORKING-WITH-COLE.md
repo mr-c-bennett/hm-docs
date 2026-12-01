@@ -44,6 +44,27 @@ Cole works by the course's four Ds and wants to stay on point with them. Help hi
 - Prefer reliable rule-based scripts over AI for pulling things from the inbox.
 - Look at existing systems for the same kind of task so screens feel familiar; simple enough for a phone, with breathing room on a big screen.
 
+## One copy-paste, no more (Cole, Dec 1, 2026)
+When Cole has to move something between chats, projects or apps, design it so he copies and pastes **once**. A prompt that produces a note for another chat must make the note complete: the note itself carries the instruction for the receiving chat, so Cole pastes it as is. Same for SQL, Liquid and setup steps: one block, ready to paste.
+
+### Carry-over prompt (bring an old chat's essentials into this project)
+Cole pastes this into an old chat in the archive project, then pastes its reply into Hockey Moves Manager:
+```
+We're moving Hockey Moves to a new project. Write ONE message for me to paste, as is, into a chat in that new project. Put the whole message in a single code block. It must start with this line, exactly:
+
+"Merge this carry-over note into the right START-HERE in mr-c-bennett/hm-docs (admin, roster, registration, business, or a new one if it fits none). Keep what's already there unless this replaces it, save it to hm-docs, then tell me in 3 lines what you added or changed."
+
+Then the note, under 400 words, for a fresh chat that has never seen this conversation. Only things still true and useful:
+- WHERE IT STANDS: live version, what shipped last, anything half-built or waiting on me
+- DECISIONS: rules I set that aren't obvious from the code (one line each, with the date)
+- NEXT: the agreed order of work
+- OPEN QUESTIONS for me
+- GOTCHAS: things that broke or surprised us
+- DOCS: any project doc or artifact link still worth keeping
+Leave out history, superseded ideas, and anything with kids', families' or payment details. Don't change any files.
+```
+Only for chats Cole will keep working in. Finished or parked chats stay in the archive.
+
 ## Shipping and setup
 - Code: explain the approach, alternatives and upkeep before building → preview link → Cole clicks through → independent reviewer → fixes → Cole says **"ship it"** → push. Always say whether a link is a preview or live.
 - Cole runs all SQL himself in the Supabase SQL Editor (familiar; keep those steps short). Say what success looks like ("No rows returned" is normal for a change).
