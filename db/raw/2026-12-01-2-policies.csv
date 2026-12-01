@@ -1,0 +1,99 @@
+schemaname,tablename,policyname,cmd,roles,qual,with_check
+public,admin_inbox,partners manage,ALL,{authenticated},((org_id = my_org()) AND is_admin()),((org_id = my_org()) AND is_admin())
+public,admin_outbox,partners manage outbox,ALL,{authenticated},((org_id = my_org()) AND is_admin()),((org_id = my_org()) AND is_admin())
+public,admin_settings,partners manage,ALL,{authenticated},((org_id = my_org()) AND is_admin()),((org_id = my_org()) AND is_admin())
+public,agreement_signatures,read own or admin signatures,SELECT,{authenticated},((org_id = my_org()) AND ((user_id = auth.uid()) OR is_admin())),null
+public,agreement_signatures,sign for yourself,INSERT,{authenticated},null,((org_id = my_org()) AND (user_id = auth.uid()) AND (length(TRIM(BOTH FROM typed_name)) >= 3))
+public,agreements,staff read agreements,SELECT,{authenticated},(org_id = my_org()),null
+public,app_errors,partners mark app errors fixed,UPDATE,{authenticated},is_admin(),is_admin()
+public,app_errors,partners read app errors,SELECT,{authenticated},is_admin(),null
+public,attendance,staff read attendance,SELECT,{authenticated},can_see_registration(registration_id),null
+public,booking_products,partners manage,ALL,{authenticated},((org_id = my_org()) AND is_admin()),((org_id = my_org()) AND is_admin())
+public,change_log,admins read change log,SELECT,{authenticated},(is_admin() AND (org_id = my_org())),null
+public,cost_settings,partners manage,ALL,{authenticated},((org_id = my_org()) AND is_admin()),((org_id = my_org()) AND is_admin())
+public,distance_cache,partners read distances,SELECT,{authenticated},((org_id = my_org()) AND is_admin()),null
+public,distance_cache,partners correct distances,UPDATE,{authenticated},((org_id = my_org()) AND is_admin()),((org_id = my_org()) AND is_admin() AND (source = 'manual'::text))
+public,distance_cache,partners type distances,INSERT,{authenticated},null,((org_id = my_org()) AND is_admin() AND (source = 'manual'::text))
+public,families,staff read families,SELECT,{authenticated},"((org_id = my_org()) AND has_camper_access() AND (is_admin() OR (EXISTS ( SELECT 1
+   FROM registrations r
+  WHERE ((r.family_id = families.id) AND can_see_program(r.program_id))))))",null
+public,hm_insurance_years,partners read insurance years,SELECT,{authenticated},(is_admin() AND (org_id = my_org())),null
+public,hm_shopify_pushes,admins read shopify pushes,SELECT,{authenticated},"(EXISTS ( SELECT 1
+   FROM staff s
+  WHERE ((s.user_id = auth.uid()) AND s.active AND (s.role = 'admin'::text) AND (s.org_id = hm_shopify_pushes.org_id))))",null
+public,ice_booking_programs,partners manage,ALL,{authenticated},((org_id = my_org()) AND is_admin()),((org_id = my_org()) AND is_admin())
+public,ice_bookings,partners manage,ALL,{authenticated},((org_id = my_org()) AND is_admin()),((org_id = my_org()) AND is_admin())
+public,ice_contracts,partners manage,ALL,{authenticated},((org_id = my_org()) AND is_admin()),((org_id = my_org()) AND is_admin())
+public,ice_payments,partners manage,ALL,{authenticated},((org_id = my_org()) AND is_admin()),((org_id = my_org()) AND is_admin())
+public,ice_times,partners manage,ALL,{authenticated},((org_id = my_org()) AND is_admin()),((org_id = my_org()) AND is_admin())
+public,iplay_manual,partners manage iplay decisions,ALL,{authenticated},(is_admin() AND (org_id = my_org())),(is_admin() AND (org_id = my_org()))
+public,iplay_reports,partners read iplay reports,SELECT,{authenticated},(is_admin() AND (org_id = my_org())),null
+public,lineup,read lineup,SELECT,{authenticated},can_see_registration(registration_id),null
+public,lineup,head coaches add lineup,INSERT,{authenticated},null,(is_head_coach() AND (org_id = my_org()) AND can_see_registration(registration_id))
+public,lineup,head coaches change lineup,UPDATE,{authenticated},(is_head_coach() AND can_see_registration(registration_id)),(is_head_coach() AND (org_id = my_org()) AND can_see_registration(registration_id))
+public,lineup,head coaches clear lineup,DELETE,{authenticated},(is_head_coach() AND can_see_registration(registration_id)),null
+public,mileage_exclusions,partners read mileage days,SELECT,{authenticated},((org_id = my_org()) AND is_admin()),null
+public,mileage_exclusions,partners change mileage days,UPDATE,{authenticated},((org_id = my_org()) AND is_admin()),((org_id = my_org()) AND is_admin())
+public,mileage_exclusions,partners remove mileage days,DELETE,{authenticated},((org_id = my_org()) AND is_admin()),null
+public,mileage_exclusions,partners add mileage days,INSERT,{authenticated},null,((org_id = my_org()) AND is_admin())
+public,momentum_picks,builders change picks,UPDATE,{authenticated},((org_id = my_org()) AND is_momentum_builder()),((org_id = my_org()) AND is_momentum_builder())
+public,momentum_picks,partners remove picks,DELETE,{authenticated},((org_id = my_org()) AND is_admin()),null
+public,momentum_picks,builders read picks,SELECT,{authenticated},((org_id = my_org()) AND is_momentum_builder()),null
+public,momentum_picks,builders add picks,INSERT,{authenticated},null,((org_id = my_org()) AND is_momentum_builder())
+public,notification_log,partners read notification log,SELECT,{authenticated},((user_id = auth.uid()) OR (is_admin() AND (org_id = my_org()))),null
+public,notification_prefs,own notification settings,ALL,{authenticated},(user_id = auth.uid()),(user_id = auth.uid())
+public,notification_types,staff read notification types,SELECT,{authenticated},"(EXISTS ( SELECT 1
+   FROM staff
+  WHERE ((staff.user_id = auth.uid()) AND staff.active)))",null
+public,player_notes,read notes,SELECT,{authenticated},can_see_player(player_id),null
+public,player_notes,admins delete notes,DELETE,{authenticated},(is_admin() AND (org_id = my_org())),null
+public,player_notes,add notes,INSERT,{authenticated},null,can_see_player(player_id)
+public,player_tags,remove player tags,DELETE,{authenticated},((org_id = my_org()) AND ((author_id = auth.uid()) OR is_admin())),null
+public,player_tags,add player tags,INSERT,{authenticated},null,((org_id = my_org()) AND can_see_player(player_id))
+public,player_tags,read player tags,SELECT,{authenticated},((org_id = my_org()) AND can_see_player(player_id)),null
+public,players,staff read players,SELECT,{authenticated},"((org_id = my_org()) AND has_camper_access() AND (is_admin() OR (EXISTS ( SELECT 1
+   FROM registrations r
+  WHERE ((r.player_id = players.id) AND can_see_program(r.program_id))))))",null
+public,program_access,admins add program access,INSERT,{authenticated},null,(is_admin() AND (org_id = my_org()) AND can_see_program(program_id))
+public,program_access,admins remove program access,DELETE,{authenticated},(is_admin() AND (org_id = my_org())),null
+public,program_access,read program access,SELECT,{authenticated},((user_id = auth.uid()) OR (is_admin() AND (org_id = my_org()))),null
+public,program_helpers,partners remove program helpers,DELETE,{authenticated},(is_admin() AND (org_id = my_org())),null
+public,program_helpers,read program helpers,SELECT,{authenticated},((org_id = my_org()) AND can_see_program(program_id)),null
+public,program_helpers,partners add program helpers,INSERT,{authenticated},null,(is_admin() AND (org_id = my_org()) AND can_see_program(program_id))
+public,program_lineup,head coaches change program lineup,UPDATE,{authenticated},(is_head_coach() AND can_see_program(program_id)),(is_head_coach() AND (org_id = my_org()) AND can_see_program(program_id))
+public,program_lineup,read program lineup,SELECT,{authenticated},can_see_program(program_id),null
+public,program_lineup,head coaches add program lineup,INSERT,{authenticated},null,(is_head_coach() AND (org_id = my_org()) AND can_see_program(program_id))
+public,program_plans,partners manage,ALL,{authenticated},((org_id = my_org()) AND is_admin()),((org_id = my_org()) AND is_admin())
+public,programs,staff read programs,SELECT,{authenticated},can_see_program(id),null
+public,push_subscriptions,remove own push devices,DELETE,{authenticated},(user_id = auth.uid()),null
+public,push_subscriptions,own push devices,SELECT,{authenticated},(user_id = auth.uid()),null
+public,registration_moves,partners read moves,SELECT,{authenticated},(is_admin() AND (org_id = my_org())),null
+public,registrations,staff read registrations,SELECT,{authenticated},(has_camper_access() AND can_see_program(program_id)),null
+public,rink_applications,partners manage,ALL,{authenticated},((org_id = my_org()) AND is_admin()),((org_id = my_org()) AND is_admin())
+public,rinks,partners manage,ALL,{authenticated},((org_id = my_org()) AND is_admin()),((org_id = my_org()) AND is_admin())
+public,script_heartbeats,partners read,SELECT,{authenticated},is_admin(),null
+public,seasons,partners manage,ALL,{authenticated},((org_id = my_org()) AND is_admin()),((org_id = my_org()) AND is_admin())
+public,staff,admins update staff,UPDATE,{authenticated},(is_admin() AND (org_id = my_org())),(is_admin() AND (org_id = my_org()))
+public,staff,staff read staff,SELECT,{authenticated},((user_id = auth.uid()) OR (is_admin() AND (org_id = my_org()))),null
+public,staff_documents,add your own documents,INSERT,{authenticated},null,"((org_id = my_org()) AND (user_id = auth.uid()) AND (status = ANY (ARRAY['applied'::text, 'pending'::text])) AND (reviewed_by IS NULL) AND ((file_path IS NULL) OR (split_part(file_path, '/'::text, 1) = (auth.uid())::text)))"
+public,staff_documents,read own or admin documents,SELECT,{authenticated},((org_id = my_org()) AND ((user_id = auth.uid()) OR is_admin())),null
+public,staff_items,read my items,SELECT,{authenticated},((org_id = my_org()) AND can_see_player(player_id) AND ((user_id = auth.uid()) OR (created_by = auth.uid()) OR is_admin())),null
+public,waiver_confirmations,partners read waiver confirmations,SELECT,{authenticated},(is_admin() AND (org_id = my_org())),null
+public,waiver_reminders,partners read waiver reminders,SELECT,{authenticated},(is_admin() AND (org_id = my_org())),null
+storage,objects,hm contracts change,UPDATE,{authenticated},((bucket_id = 'contracts'::text) AND can_manage_ice()),((bucket_id = 'contracts'::text) AND can_manage_ice())
+storage,objects,hm contracts add,INSERT,{authenticated},null,((bucket_id = 'contracts'::text) AND can_manage_ice())
+storage,objects,hm staff photos remove,DELETE,{authenticated},((bucket_id = 'staff-photos'::text) AND ((storage.foldername(name))[1] = (auth.uid())::text)),null
+storage,objects,hm staff photos read,SELECT,{authenticated},"((bucket_id = 'staff-photos'::text) AND (my_org() IS NOT NULL) AND (EXISTS ( SELECT 1
+   FROM staff s
+  WHERE (((s.user_id)::text = (storage.foldername(objects.name))[1]) AND (s.org_id = my_org())))))",null
+storage,objects,hm staff docs read,SELECT,{authenticated},((bucket_id = 'staff-docs'::text) AND (((storage.foldername(name))[1] = (auth.uid())::text) OR is_admin())),null
+storage,objects,hm staff photos add,INSERT,{authenticated},null,((bucket_id = 'staff-photos'::text) AND ((storage.foldername(name))[1] = (auth.uid())::text) AND (my_org() IS NOT NULL))
+storage,objects,hm staff docs add,INSERT,{authenticated},null,((bucket_id = 'staff-docs'::text) AND (my_org() IS NOT NULL) AND ((storage.foldername(name))[1] = (auth.uid())::text))
+storage,objects,hm inbox partners,ALL,{authenticated},((bucket_id = 'inbox'::text) AND is_admin()),((bucket_id = 'inbox'::text) AND is_admin())
+storage,objects,hm contracts remove,DELETE,{authenticated},((bucket_id = 'contracts'::text) AND can_manage_ice()),null
+storage,objects,hm contracts read,SELECT,{authenticated},"((bucket_id = 'contracts'::text) AND
+CASE
+    WHEN ((storage.foldername(name))[1] = 'certificates'::text) THEN (can_manage_ice() OR is_admin())
+    WHEN ((storage.foldername(name))[1] ~* '^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$'::text) THEN can_view_contract(((storage.foldername(name))[1])::uuid)
+    ELSE false
+END)",null
