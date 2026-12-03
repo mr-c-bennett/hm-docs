@@ -3,7 +3,8 @@
 Lydia's panel for programs, ice paperwork, money, marketing and rinks. Updated in place by the chat that changes it. Condensed Dec 1, 2026 from the old project's docs (sources at the end); carry-over from the Nov 26 build chat merged Dec 1.
 
 ## Where it stands
-- **Live:** admin.hockeymoves.ca, version **2026-11-26.3** (Paper tray round 3). Cole to confirm the version in Settings after a refresh.
+- **Live:** admin.hockeymoves.ca, version **2026-12-03.1** (summer ice email). Cole to confirm the version in Settings after a refresh.
+- **Shipped Dec 3 (.1, PR #4):** Email rinks about ice shows each rink's summer ice tag, has a "Rinks with summer ice" quick pick (and opens with those ticked), and uses Cole and Lydia's fixed email, signed Lydia Bennett, sent as one Gmail email in BCC. Tags checked against town pages Dec 3 (Claude Doc "Summer ice check").
 - **Shipped Nov 26:** .1 Paperwork window sign-off · .2 readable side paper, each tab opens its own paper · .3 Paper tray rebuilt. Nothing is half-built; Lydia is using the tray now.
 - **Code:** GitHub mr-c-bennett/hm-admin, one big index.html. Netlify site "hockeymoves-admin" deploys on push to main. A draft pull request makes a preview link (deploy-preview-N--hockeymoves-admin.netlify.app).
 - **Database:** Supabase hm-roster-live, shared with the coaches app.
@@ -38,7 +39,7 @@ Sketch or mock up first (today's screen beside the proposed one, phone and compu
 ## Next, in order
 1. **A week of Lydia using the tray.** Don't change it; note where she hesitates.
 2. **Papers for programs not made yet:** tray option "Program not made yet", and "Make the program ›" on the ice-with-no-program row on Programs.
-3. **Summer ice mark on rinks** (yes / no / ask) and a Rinks email to "rinks with summer ice". Research is in playbook/rinks-and-ice.md.
+3. ~~Summer ice mark and the summer ice email~~ Done Dec 3. Next: show each rink's ice-out and ice-back-in dates on its profile and in the email window (playbook fields, no SQL), filled from the rinks' replies.
 4. **Untangle the filing engine** under the tray (tests first, Cole around). Every review found spots where the new card and the old engine disagree.
 5. **Audit the booking details screen.** Known bug: it shows a red "No record of payment" for Gravenhurst, which auto-charges.
 6. **Audit Programs:** one status and one next thing per row; red only for first ice within 7 days and not good to go.
@@ -46,7 +47,6 @@ Sketch or mock up first (today's screen beside the proposed one, phone and compu
 8. **Later:** the do-by timeline (start as a season playbook doc), the numbers, money page audit (season receipts for the accountant).
 
 ## Open decisions for Cole
-- Summer ice mark (Next 3): build now or later? Summer ice requests open in December (playbook/rinks-and-ice.md).
 - Should an invoice-proven booking show as confirmed to coaches? (Needs SQL; leaning yes.)
 - On a computer, should the Paperwork window open with the Booking paper already beside it?
 - The rest of the studs pass: list the remaining screens; Cole marks keep / cut / merge.
