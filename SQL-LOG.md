@@ -113,6 +113,8 @@ Written 2026-12-01 from the PM boards, status docs and file headers. "Run" means
 | Nov 25 | hm-marketing-check.sql | Check: Meta numbers for the Marketing tab | Run |
 | Nov 25 | hm-admin-23-tray-accuracy.sql | Tracks how often the tray's suggestion was right | Run (in Dec 1 export) |
 | Nov 26 | hm-admin-24-cert-read-admins.sql | Admins can open the insurance certificate | Run |
+| Dec 3 | hm-admin-25-coach-roles.sql (project files coach-pay/) | Solo head coach, hours per day, solo prep (cost_settings); mileage distance, default 40 km each way (admin_settings) | Run (Dec 3) |
+| Dec 3 | hm-admin-26-mileage-rules-trips.sql (project files coach-pay/) | Each coach's own mileage rule (staff.km_rule, km_rate_after, km_tier_km); table mileage_trips (partners only) | Run (Dec 3) |
 
 ## Ads
 | Date | File | What it did | Status |
