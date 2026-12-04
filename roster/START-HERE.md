@@ -3,9 +3,9 @@
 The app coaches use at the rink: rosters, check-in, agreements, finding goalies, MOMENTUM teams. Condensed Dec 1, 2026 from the old project's docs (sources at the end). Updated in place by the chat that changes it.
 
 ## Where it stands
-- **Live:** coach.hockeymoves.ca, version **.39** (Nov 24). Installable on the home screen; check-in works offline.
+- **Live:** coach.hockeymoves.ca, version **2026-12-03.1** (Dec 3: email sheet warns to send from info@; .39 on Nov 24 was the last big release). Release history: CHANGELOG.md. Installable on the home screen; check-in works offline.
 - **Demo:** hmroster-demo.netlify.app (access code 55555), made-up data.
-- **Code:** GitHub mr-c-bennett/hm-roster. Netlify site "hmroster". Pushed only after Cole says "ship it".
+- **Code:** GitHub mr-c-bennett/hm-roster. Netlify site "hmroster". Pushed only after Cole says "ship it". **Preview:** always preview--hmroster.netlify.app, built from the `preview` branch (Cole stays logged in).
 - **Database:** Supabase hm-roster-live, shared with the admin panel. Functions: notify, invite-staff, shopify-orders (the order receiver, owned by the registration work).
 
 ## What coaches see
@@ -25,7 +25,7 @@ The app coaches use at the rink: rosters, check-in, agreements, finding goalies,
 - Coaches see only the programs a partner switched on for them. People are switched off, never deleted (deleting a login deletes their signed agreements).
 - Coaches never see payments.
 - **Feature gate:** for every new feature, push back on whether it's worth it and name the tier (display / new data / hard: offline, permissions, notifications, money). Flag anything that could break the app mid-season. **Summer is when it can't break.**
-- Bundle releases to save Netlify credits.
+- Bundle releases to save Netlify credits: each live release costs 15 credits (300 a month on the free plan); preview pushes cost none. No daily limit (Cole, Dec 4).
 
 ## Checks on every release
 - Privacy check as a coach, a head coach and a partner: nobody sees kids, parents, money or staff details they shouldn't.
@@ -38,7 +38,7 @@ The app coaches use at the rink: rosters, check-in, agreements, finding goalies,
 - June rehearsal on real phones with the check-in practice kit (see SQL-LOG.md, reusable tools).
 
 ## Parked ideas
-Hide cancelled programs from coaches · who sees programs with no sales yet (partners and Jake: all live ones; other coaches: about 2 weeks before) · weekly coach invoices through the app (next after the agreement) · a Training tab · summer and head coach agreements (Cole + Jake) · partner ping when a program starts after the insurance season ends.
+In NOT-NOW.md.
 
 ## Sources (old project "Hockey Moves Digital")
 claude/hm-roster-requirements.md (the full spec: player profiles, lineup, schedule, groups, jerseys) · claude/hm-project-briefing-2026-11-30.md §2 · claude/PM-BOARD.md · claude/hm-maintenance.md · claude/hm-security-review-2026-11-04.md · claude/hm-data-fields.md · claude/hm-momentum-2027.md · claude/hm-momentum-sales-plan.md · claude/hm-goalie-pool.md · claude/hm-pay-later-orders.md
