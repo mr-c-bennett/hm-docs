@@ -6,7 +6,7 @@ Started Dec 4, 2026. Entries before that are rebuilt from the docs; "not recorde
 ## 2026-12-04 · Bundle releases to save Netlify credits (no daily limit)
 - **Decision:** no fixed number of releases a day. Merge to main only when a release is worth it, and bundle small changes into one push.
 - **Options:** at most one release a day (the old rule) · no limit, bundle wisely.
-- **Why:** Cole (Dec 4): be wise about publishing so we don't burn Netlify credits, without an artificial cap. Every production deploy costs 15 credits; the free plan has 300 a month and pauses every site when they run out. Deploys to the `preview` branch cost no deploy credits (only page visits, 2 credits per 10,000). Source: docs.netlify.com › How credits work (checked Dec 4, 2026).
+- **Why:** Cole (Dec 4): be wise about publishing so we don't burn Netlify credits, without an artificial cap. Every production deploy costs 15 credits; Netlify plan: Pro ($20/month, 3,000 credits, about 200 live releases) during the build; Cole plans to go back to Free (300 credits, about 20 live releases a month across both apps) once the apps are mostly built. Either way every site pauses when credits run out. Deploys to the `preview` branch cost no deploy credits (only page visits, 2 credits per 10,000). Source: docs.netlify.com › How credits work (checked Dec 4, 2026).
 
 ## 2026-12-04 · Four project docs plus CLAUDE.md in each repo
 - **Decision:** hm-docs keeps CHANGELOG.md, DECISIONS.md and NOT-NOW.md beside the README (system map) and START-HEREs. Each app repo has a CLAUDE.md that points here.

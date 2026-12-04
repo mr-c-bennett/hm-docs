@@ -47,4 +47,5 @@ Both apps share one Supabase database (hm-roster-live) and deploy through Netlif
 - **Backup and restore test:** export the database and restore it into the test database once, to prove it works. Test the backup order sheet.
 - **Code outside GitHub:** the Gmail scripts, the Supabase functions and the Shopify registration snippet (see "At the computer").
 - **Release basics:** a named owner per app, the list of running costs, a usage alert on Netlify credits and Supabase, and an exit plan (how to export everything and shut down cleanly).
+- **Time bomb: Netlify plan.** Pro ($20/month, 3,000 credits) during the build. Before going back to Free (300 credits, about 20 live releases a month for both apps together, sites pause when they run out), turn on a usage alert and plan releases around it.
 - **Platform terms check:** Shopify, Meta, iPlay and Ontario privacy rules for kids' data, alongside the lawyer review in business/START-HERE.md.

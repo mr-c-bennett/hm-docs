@@ -25,7 +25,7 @@ The app coaches use at the rink: rosters, check-in, agreements, finding goalies,
 - Coaches see only the programs a partner switched on for them. People are switched off, never deleted (deleting a login deletes their signed agreements).
 - Coaches never see payments.
 - **Feature gate:** for every new feature, push back on whether it's worth it and name the tier (display / new data / hard: offline, permissions, notifications, money). Flag anything that could break the app mid-season. **Summer is when it can't break.**
-- Bundle releases to save Netlify credits: each live release costs 15 credits (300 a month on the free plan); preview pushes cost none. No daily limit (Cole, Dec 4).
+- Bundle releases to save Netlify credits: each live release costs 15 credits (Pro now, 3,000 a month; back to Free, 300, after the build); preview pushes cost none. No daily limit (Cole, Dec 4).
 
 ## Checks on every release
 - Privacy check as a coach, a head coach and a partner: nobody sees kids, parents, money or staff details they shouldn't.
