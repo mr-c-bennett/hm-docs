@@ -23,7 +23,9 @@ Both apps share one Supabase database (hm-roster-live) and deploy through Netlif
 - Anything the public website calls without signing in needs an explicit grant.
 - Don't change hm_program_ice(), hm_goalie_pool(), hm_payments_owed() or hm_staff_extras() without checking the coaches app.
 - All rink paperwork goes through info@hockeymoves.ca.
-- Code ships only after a preview link, Cole's click-through and an independent review, then Cole says "ship it". Say whether a link is preview or live. Cole runs all SQL.
+- Code ships only after a preview, Cole's click-through and an independent review, then Cole says "ship it". Say whether a link is preview or live. Cole runs all SQL.
+- **One fixed preview address per app** (Cole, Dec 3, 2026), so Cole logs in once: preview--hockeymoves-admin.netlify.app and preview--hmroster.netlify.app. To preview, push your work branch's commit to the `preview` branch (force if needed). Don't send Cole deploy-preview-N links. One thing on preview at a time: check with Cole before replacing something he hasn't clicked through yet.
+- **Small tweaks skip the preview** (wording, spacing, colour, a one-line fix that doesn't touch filing, money or saved data): show the change, Cole says "ship it", push to main, Cole checks live. Roll back in Netlify › Deploys if it's off.
 - Anything that spends money, contacts people or goes public needs Cole's explicit go.
 - Push back when an idea adds complexity without solving a real problem.
 

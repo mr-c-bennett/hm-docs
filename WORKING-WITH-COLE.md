@@ -66,7 +66,7 @@ Leave out history, superseded ideas, and anything with kids', families' or payme
 Only for chats Cole will keep working in. Finished or parked chats stay in the archive.
 
 ## Shipping and setup
-- Code: explain the approach, alternatives and upkeep before building → preview link → Cole clicks through → independent reviewer → fixes → Cole says **"ship it"** → push. Always say whether a link is a preview or live.
+- Code: explain the approach, alternatives and upkeep before building → the app's fixed preview address (README) → Cole clicks through → independent reviewer → fixes → Cole says **"ship it"** → push. Always say whether a link is a preview or live. Small tweaks skip the preview and go live after his "ship it" (README).
 - Cole runs all SQL himself in the Supabase SQL Editor (familiar; keep those steps short). Say what success looks like ("No rows returned" is normal for a change).
 - GitHub, Netlify and similar platforms are newer to him: spell those out screen by screen. Check current docs before giving console walkthroughs; screens change.
 - Setup walkthroughs: one labelled step at a time, the file it needs sent with the step, wait for "done".

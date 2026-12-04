@@ -9,7 +9,7 @@ Lydia's panel for programs, ice paperwork, money, marketing and rinks. Updated i
 - **Shipped Dec 3 (.4, PR #7):** Money › Costs to run a program has four roles, paid by the hour: Head coach (solo: runs the camp without Jake and does the up-front planning, e.g. jerseys, batteries), Head coach (tandem: alongside Jake), Assistant coach, Coach. Plus hours paid per day, and prep hours × an adjustable wage for each solo head, once per camp week. Money › Mileage pays every coach only the km past a set distance each way (40 km, editable). SQL hm-admin-25 run Dec 3. Solo vs tandem is set per program type, not per program (per-program choice parked).
 - **Shipped Dec 3 (.1, PR #4):** Email rinks about ice shows each rink's summer ice tag, has a "Rinks with summer ice" quick pick (and opens with those ticked), and uses Cole and Lydia's fixed email, signed Lydia Bennett, sent as one Gmail email in BCC. Tags checked against town pages Dec 3 (Claude Doc "Summer ice check").
 - **Shipped Nov 26:** .1 Paperwork window sign-off · .2 readable side paper, each tab opens its own paper · .3 Paper tray rebuilt. Nothing is half-built; Lydia is using the tray now.
-- **Code:** GitHub mr-c-bennett/hm-admin, one big index.html. Netlify site "hockeymoves-admin" deploys on push to main. A draft pull request makes a preview link (deploy-preview-N--hockeymoves-admin.netlify.app).
+- **Code:** GitHub mr-c-bennett/hm-admin, one big index.html. Netlify site "hockeymoves-admin" deploys on push to main. **Preview:** always preview--hockeymoves-admin.netlify.app, built from the `preview` branch (push your work there; Cole stays logged in). Don't use deploy-preview-N links.
 - **Database:** Supabase hm-roster-live, shared with the coaches app.
 - **Helpers:** Gmail Apps Script in info@ (inbox, catch-up, outbox) and the Supabase function inbox-receive. Project copies may be behind the live ones.
 - **Roll back:** Netlify › hockeymoves-admin › Deploys › an earlier deploy (from .3, that's 2026-11-26.2) › Publish deploy. Or revert commits on main.
@@ -37,7 +37,7 @@ Lydia's panel for programs, ice paperwork, money, marketing and rinks. Updated i
 - **Shared readers** the coaches app depends on: hm_program_ice(), hm_goalie_pool(), hm_payments_owed(), hm_staff_extras(). Don't change them without the Roster App work.
 
 ## How we build
-Sketch or mock up first (today's screen beside the proposed one, phone and computer) → build → preview link → Cole clicks through → independent reviewer → fixes → Cole says **"ship it"** → push to main. At most one release a day unless Cole calls it. SQL is pasted and run by Cole. Push back when Cole drifts into feature packing.
+Sketch or mock up first (today's screen beside the proposed one, phone and computer) → build → push to the `preview` branch → Cole clicks through at preview--hockeymoves-admin.netlify.app → independent reviewer → fixes → Cole says **"ship it"** → push to main. At most one release a day unless Cole calls it. **Small tweaks** (wording, spacing, colour, a one-line fix that doesn't touch filing, money or saved data) skip the preview and the reviewer: show the change, Cole says "ship it", push to main, Cole checks live; roll back in Netlify if it's off. When unsure, preview. SQL is pasted and run by Cole. Push back when Cole drifts into feature packing.
 
 ## Next, in order
 1. **A week of Lydia using the tray.** Don't change it; note where she hesitates.
@@ -60,6 +60,7 @@ Sketch or mock up first (today's screen beside the proposed one, phone and compu
 - Storage read rules can silently block files or logins (the insurance certificate once; fixed by SQL step hm-admin-24).
 - Lydia's Portage email is invisible to the panel: all rink paperwork goes through info@.
 - Previews run on real data: filing a paper on a preview really files it.
+- Only one thing fits on preview at a time. Say what's on it (the version in Settings) and ask Cole before replacing work he hasn't clicked through.
 - Every review found bugs where the tray card and the old filing engine disagree: review before every release.
 - The date reader sometimes catches only the first date on a paper.
 - Mockups: design canvas https://claude.ai/artifact/6HhR3dcHWWZEGi9f5nZHwJ
