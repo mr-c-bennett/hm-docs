@@ -15,7 +15,7 @@ Everything a parent touches when registering, plus the Shopify → database pipe
 - **Season sign-off, once a season:** ① four Hockey Moves agreements, one tick (participation and conduct; concussion awareness / Rowan's Law; photos and video; cancellations and refunds) ② the iPlay waiver. Both on file → "All signed for the season. Nothing to do."
 - Button: "Add Sam's registration to cart" (Sam is the placeholder for the child's name). No marketing opt-in on the form: Shopify checkout's box does that.
 - Draft-saving: answers are kept on the device for 2 hours, so a trip to iPlay loses nothing.
-- **Goalie minimum age** (form 2026-12-05.1, Dec 5, 2026): picking the Goalie option with a birth year that's too young this year shows a note and blocks Add to cart. 7+ for "Ages 5-9", 11+ for "Ages 10-14" (proposed, waiting on Cole's OK). Per-product override tag `hm-goalie-min-N` (`hm-goalie-min-0` turns it off). Not on MOMENTUM. Age is by birth year only, like self check-out.
+- **Goalie minimum age** (form 2026-12-05.1, Dec 5, 2026): picking the Goalie option with a birth year that's too young this year shows a note and blocks Add to cart. 7+ for "Ages 5-9", 11+ for "Ages 10-14" (Cole confirmed Dec 5). Per-product override tag `hm-goalie-min-N` (`hm-goalie-min-0` turns it off). Not on MOMENTUM. Age is by birth year only, like self check-out.
 
 ## The iPlay waiver
 - iPlay (the broker) requires parents to sign **iPlay's own waiver**, once per player per season. It can't be embedded or pre-filled, and iPlay can't send parents back to our page. So the form opens iPlay in a new tab with a guide sheet ("Welcome back · Yes, I signed it").
@@ -31,7 +31,7 @@ Everything a parent touches when registering, plus the Shopify → database pipe
 - Bundle form revisions so Cole pastes rarely; give Liquid as copy-and-paste text.
 
 ## Still to do
-- Paste form 2026-12-05.1 (goalie minimum age) once Cole OKs the ages, then test a Goalie + too-young year on one live camp page.
+- Paste form 2026-12-05.1 (goalie minimum age) after Dec 6, then test a Goalie + too-young year on one live camp page.
 - Test the backup order sheet after the next order; then turn off the old Flow "Cole's Test Summer Camp Order to Google Sheets" (keep "All order" on) and set the old registration sheet to view-only.
 - The Concept 4.2 theme update (December or early January): compare a fresh theme with the current one, redo the past coder's changes.
 - If iPlay can't send the 2027/28 link early: a "we'll email you the link" version for summer sign-ups.
