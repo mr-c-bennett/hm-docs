@@ -33,6 +33,7 @@ Lydia's panel for programs, ice paperwork, money, marketing and rinks. Updated i
 - **Facts, not advice.** Buttons say exactly what they do ("Attach to PA Day and 1 other program").
 - **Plain words:** "What we owe" / "Proof we've paid"; Invoice and Receipt for the papers; "prove".
 - **Programs are made in the panel** (it makes the Shopify draft); publishing stays in Shopify. Coaches are added in HM Roster, not here.
+- **MOMENTUM is the exception: its Shopify products are made by hand.** One team registration covers two tournaments and about 8 development skates, not one rink week, so no single ice booking can make its draft. Ice marked MOMENTUM says "MOMENTUM products are made separately" (Cole, Dec 17).
 - **Never commit rink papers to the repo** (it deploys publicly). No customer or kids' data in chats.
 - **Shared readers** the coaches app depends on: hm_program_ice(), hm_goalie_pool(), hm_payments_owed(), hm_staff_extras(). Don't change them without the Roster App work.
 
