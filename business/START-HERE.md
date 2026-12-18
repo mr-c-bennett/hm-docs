@@ -8,7 +8,7 @@ Four things: **customers** (marketing; Jake's relationships with parents), **ice
 
 ## Hard dates
 - **December–February:** summer ice requests (see playbook/rinks-and-ice.md).
-- **Before January registration:** privacy and use policy updated, lawyer review of the safety and privacy policies.
+- **Before January registration:** privacy policy pasted into Shopify (rewritten Dec 18, no lawyer review). Safety policy still to update.
 - **February:** summer registration opens.
 - **July 6, 2027:** iPlay coverage ends. Get the 2027/28 waiver link and certificate before summer sign-ups.
 
@@ -57,7 +57,8 @@ Four things: **customers** (marketing; Jake's relationships with parents), **ice
 - **General coaching agreement v2:** live; coaches sign it on their Me page. Final wording is the Claude Doc "Hockey Moves General Coaching Agreement (for Jake and Cole)".
 - **Still to write (Cole + Jake):** summer staff and head coach agreements. Rowan's Law return-to-sport steps (revisit with the head coach agreement).
 - **Parent agreements** (on the registration form): participation and conduct, concussion awareness, photos and video, cancellations and refunds ("if Hockey Moves cancels, you choose a refund or credit").
-- **Privacy and use policy (on Shopify):** update for the new system (Shopify → Supabase → HM Roster, plus a Google Sheet). Name Claude as a trusted partner in building the tools rather than promise data never touches AI. Parents accept it at registration. Coaches get access only to the programs they need and lose it in the days after. A lawyer reviews before January.
+- **Privacy policy (on Shopify):** rewritten Dec 18, 2026, paste-ready, no lawyer review (Cole's call). Claude Doc "Hockey Moves privacy policy (2027 draft)" (claude.ai/artifact/MYENmX3QEtyra6THffF4i8); Cole pastes it into Shopify › Settings › Policies. Wording rules: no absolute promises; says personal info may sometimes reach Claude (kept to a minimum); all four partners share info@; the coaches app suggests groups by skill (rule-based); records are kept long term (returning families, planning) with deletion on request; database in Canada (Supabase ca-central-1), other providers mostly US. Privacy contact: Cole.
+- **Health notes scrubbed 30 days after each program** (Cole, Dec 18; not promised in the policy). SQL in sql/hm-health-1 (setup + dry run) and hm-health-2 (nightly pg_cron job), see SQL-LOG.md. Blanks registrations.medical, the three health form answers, original "Allergies" and the same answers in saved Shopify webhooks; keeps registrations.health_noted (yes/no). Not covered: coaches' comments, original "Coach Notes"/"Notes", Shopify itself, the backup order Sheet, info@ emails, database backups. Check cron.job_run_details after the first night. Supabase refused session_replication_role, so hm-health-1 also redefines hm_mi_registered() (MOMENTUM matching) to return early when the setting hm.health_scrub is on; the other triggers are harmless for this update.
 
 ## Open
 - Season playbook: do-by dates for each kind of program (ice requests, insurance, jerseys, gifts and merch, marketing launch), each with an owner. Agreed Nov 25; not written yet.
