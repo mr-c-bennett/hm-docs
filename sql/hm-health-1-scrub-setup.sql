@@ -38,6 +38,49 @@ begin
   end case;
 end $$;
 
+-- 4a. MOMENTUM matching trigger: unchanged, except it stands aside while the health clean-up runs.
+create or replace function public.hm_mi_registered()
+ returns trigger
+ language plpgsql
+ security definer
+ set search_path to 'public'
+as $function$
+declare pr record; pl record; fam_email text; yr int;
+begin
+  -- Health clean-up (2026-12-18): only health fields change, so nothing to match
+  if coalesce(current_setting('hm.health_scrub', true), '') = 'on' then return new; end if;
+  -- Review fix (2026-12-17): a registration that stops being active (cancelled, refunded) undoes the Registered it set
+  if tg_op = 'UPDATE' and new.status <> 'active' then
+    update momentum_interest set status = 'new', registration_id = null, status_at = now(), status_by = null,
+           status_by_name = 'Registration ' || new.status
+     where registration_id = new.id;
+    return new;
+  end if;
+  if new.status <> 'active' or new.player_id is null then return new; end if;
+  select title, start_date into pr from programs where id = new.program_id;
+  if pr.title is null or pr.title !~* 'momentum' or pr.title ~* 'id skate|tryout|try-out|try out' then return new; end if;
+  -- the team's season: its start year, else a year in the title like \"Spring 2027\"
+  yr := coalesce(extract(year from pr.start_date)::int, nullif(substring(pr.title from 'Spring (20[0-9]{2})'), '')::int);
+  if yr is null then return new; end if;
+  select first_name, last_name, birth_year, family_id into pl from players where id = new.player_id;
+  select lower(email) into fam_email from families where id = pl.family_id;
+  update momentum_interest mi set
+      status = 'registered', status_at = now(), status_by = null, status_by_name = 'Registration',
+      registration_id = new.id,
+      player_id = coalesce(mi.player_id, new.player_id),
+      family_id = coalesce(mi.family_id, pl.family_id),
+      match_state = case when mi.match_state in ('new', 'possible') then 'matched' else mi.match_state end
+   where mi.org_id = new.org_id and mi.status <> 'registered' and mi.season = yr
+     and (mi.player_id = new.player_id
+          or (mi.player_id is null and mi.parent_email = fam_email
+              and lower(btrim(mi.first_name)) = lower(btrim(pl.first_name))
+              and lower(btrim(mi.last_name)) = lower(btrim(coalesce(pl.last_name, mi.last_name)))
+              and mi.birth_year = pl.birth_year));
+  return new;
+exception when others then
+  return new;   -- never let this get in the way of saving an order
+end $function$;
+
 -- 4. The clean-up itself. hm_health_scrub(true) = dry run (counts only, changes nothing).
 create or replace function public.hm_health_scrub(p_dry_run boolean default false)
 returns jsonb language plpgsql security definer set search_path = public as $$
@@ -48,9 +91,10 @@ declare
   cutoff   date   := current_date - 30;
   n_regs int := 0; n_noted int := 0; n_hooks int := 0;
 begin
-  -- Skip the registrations triggers (moves, merges, MOMENTUM matching, sale alerts): only health fields change.
-  -- Done in the dry run too, so a permission problem shows up now, not at night. If it's refused, nothing changes.
-  perform set_config('session_replication_role', 'replica', true);
+  -- Tell the MOMENTUM matching trigger to stand aside: only health fields change.
+  -- (The other registrations triggers are harmless here: moves and merges re-apply what's already true,
+  --  sale alerts only fire for the Shopify receiver, the sheet copy only on a status change.)
+  perform set_config('hm.health_scrub', 'on', true);
 
   create temp table if not exists hm_scrub_regs (id uuid primary key, noted boolean) on commit drop;
   truncate hm_scrub_regs;
@@ -99,7 +143,7 @@ begin
     get diagnostics n_hooks = row_count;
   end if;
 
-  perform set_config('session_replication_role', 'origin', true);
+  perform set_config('hm.health_scrub', 'off', true);
 
   return jsonb_build_object(
     'dry_run', p_dry_run,
