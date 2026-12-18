@@ -127,8 +127,8 @@ Written 2026-12-01 from the PM boards, status docs and file headers. "Run" means
 ## Privacy
 | Date | File | What it did | Status |
 | --- | --- | --- | --- |
-| Dec 18 | sql/hm-health-1-scrub-setup.sql | Adds registrations.health_noted + health_scrubbed_at and hm_health_scrub(): blanks health details 30 days after a program ends (medical, 3 form answers, original "Allergies", the same answers in webhook_events), keeps the yes/no mark. Ends with a dry run | Not run yet |
-| Dec 18 | sql/hm-health-2-scrub-schedule.sql | pg_cron job hm-health-scrub, nightly 08:15 UTC | Not run yet |
+| Dec 18 | sql/hm-health-1-scrub-setup.sql | Adds registrations.health_noted + health_scrubbed_at and hm_health_scrub(): blanks health details 30 days after a program ends (medical, 3 form answers, original "Allergies", the same answers in webhook_events), keeps the yes/no mark. Ends with a dry run | Run Dec 18 (dry run: 1,430 regs, 82 with a concern, 26 webhooks) |
+| Dec 18 | sql/hm-health-2-scrub-schedule.sql | pg_cron job hm-health-scrub, nightly 08:15 UTC | Run Dec 18 (job 4) |
 
 ## To check at the computer
 - hm-admin-12, hm-ice-history, hm-ad-match-2 changed data, not structure: the read-only check query in db/schema-2026-12-01.md answers them.
