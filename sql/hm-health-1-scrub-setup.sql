@@ -59,7 +59,7 @@ begin
   if new.status <> 'active' or new.player_id is null then return new; end if;
   select title, start_date into pr from programs where id = new.program_id;
   if pr.title is null or pr.title !~* 'momentum' or pr.title ~* 'id skate|tryout|try-out|try out' then return new; end if;
-  -- the team's season: its start year, else a year in the title like \"Spring 2027\"
+  -- the team's season: its start year, else a year in the title like "Spring 2027"
   yr := coalesce(extract(year from pr.start_date)::int, nullif(substring(pr.title from 'Spring (20[0-9]{2})'), '')::int);
   if yr is null then return new; end if;
   select first_name, last_name, birth_year, family_id into pl from players where id = new.player_id;
