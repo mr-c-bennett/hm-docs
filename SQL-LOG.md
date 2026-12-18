@@ -124,6 +124,12 @@ Written 2026-12-01 from the PM boards, status docs and file headers. "Run" means
 | Nov 24 | hm-ad-match-2.sql | Last season's campaigns matched | Probably run (data; check query in db/schema-2026-12-01.md) |
 | Nov 24 | hm-ad-match-3.sql | Ad matching, part 3 | Unknown |
 
+## Privacy
+| Date | File | What it did | Status |
+| --- | --- | --- | --- |
+| Dec 18 | sql/hm-health-1-scrub-setup.sql | Adds registrations.health_noted + health_scrubbed_at and hm_health_scrub(): blanks health details 30 days after a program ends (medical, 3 form answers, original "Allergies", the same answers in webhook_events), keeps the yes/no mark. Ends with a dry run | Not run yet |
+| Dec 18 | sql/hm-health-2-scrub-schedule.sql | pg_cron job hm-health-scrub, nightly 08:15 UTC | Not run yet |
+
 ## To check at the computer
 - hm-admin-12, hm-ice-history, hm-ad-match-2 changed data, not structure: the read-only check query in db/schema-2026-12-01.md answers them.
 - hm-ad-match-3 and hm-demo-export: the export can't tell. The file headers in the archive would.
