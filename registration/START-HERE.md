@@ -33,7 +33,7 @@ Everything a parent touches when registering, plus the Shopify → database pipe
 - Test the backup order sheet after the next order; then turn off the old Flow "Cole's Test Summer Camp Order to Google Sheets" (keep "All order" on) and set the old registration sheet to view-only.
 - The Concept 4.2 theme update (December or early January): compare a fresh theme with the current one, redo the past coder's changes.
 - If iPlay can't send the 2027/28 link early: a "we'll email you the link" version for summer sign-ups.
-- Privacy and use policy update + lawyer review before summer registration opens (see business/START-HERE.md).
+- Privacy policy rewritten Dec 18, 2026 (see business/START-HERE.md); Cole pastes it into Shopify.
 
 ## Sources (old project "Hockey Moves Digital")
 claude/hm-registration-forms-handoff.md · claude/hm-iplay-waiver-system.md · claude/hm-first-click.md · claude/hm-insurance-waiver-options.md · claude/hm-waiver-insurance-alerts-handoff.md · claude/hm-backup-order-sheet-plan.md · claude/hm-data-fields.md · claude/PM-BOARD.md
