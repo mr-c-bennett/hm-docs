@@ -5,7 +5,7 @@ The app coaches use at the rink: rosters, check-in, agreements, finding goalies,
 ## Where it stands
 - **Live:** coach.hockeymoves.ca, version **.39** (Nov 24). Installable on the home screen; check-in works offline.
 - **Demo:** hmroster-demo.netlify.app (access code 55555), made-up data.
-- **Code:** GitHub mr-c-bennett/hm-roster. Netlify site "hmroster". Pushed only after Cole says "ship it".
+- **Code:** GitHub mr-c-bennett/hm-roster. Netlify site "hmroster". Pushed only after Cole says "ship it". **Preview:** always preview--hmroster.netlify.app, built from the `preview` branch (Cole stays logged in).
 - **Database:** Supabase hm-roster-live, shared with the admin panel. Functions: notify, invite-staff, shopify-orders (the order receiver, owned by the registration work).
 
 ## What coaches see
