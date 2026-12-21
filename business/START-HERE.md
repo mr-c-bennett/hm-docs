@@ -19,7 +19,7 @@ Four things: **customers** (marketing; Jake's relationships with parents), **ice
 - **Open (from Oct 26):** the 2013s have no 2027 team. Decide what to tell those families (a fifth team, another program, or a note from Jake). Silence is the worst option.
 - **Open:** 2014 is the thinnest pool; work it first. The two younger teams are built from camp families.
 - Last year's teams lost most games: say clearly what the teams promise, in the invite letters.
-- Parked: MOMENTUM interest form; girls' team page once a coach is confirmed.
+- Parked ideas: NOT-NOW.md.
 
 ## Ads and marketing
 - Meta ads run from Hockey Moves' own Business account. Spend imports into Supabase daily at 7:23 am (function ad-spend) and shows in the admin panel's Marketing tab. Every ad link carries a utm_campaign code so spend matches programs; last season's spend is all matched. Marketing tab fixes belong to the admin panel (admin/START-HERE.md).
@@ -45,7 +45,7 @@ Four things: **customers** (marketing; Jake's relationships with parents), **ice
 - The media library asks for a 2FA code on Cole's phone; upload through the ad editor's media picker instead.
 - If spend looks flat, check ad_sync_runs: Meta locked the developer account Nov 18–24 and the import stopped silently.
 - The Supabase SQL Editor shows only the last statement's result.
-- **Parked to January:** customer value and ad payback. Judge ads by each family's lifetime value (first source → every later registration), with return rates calculated live from the data, never hard-coded. Last measured: 41% of the 2024–25 families returned.
+- **Parked to January:** customer value and ad payback (NOT-NOW.md).
 - Spend decisions involve all four partners.
 
 ## Money
