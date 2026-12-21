@@ -14,6 +14,7 @@ Four things: **customers** (marketing; Jake's relationships with parents), **ice
 
 ## MOMENTUM Spring Teams (Jake)
 - 2027 teams: 2020/2019 · 2018/2017 · 2016/2015 · 2014. Registrations open before ice is booked.
+- Each team's Shopify product is made by hand, not by the admin panel: one registration covers two tournaments and about 8 development skates (Cole, Dec 17).
 - What we sell: development, team atmosphere, affordable tournaments (Canlan, the 400 Cup Series). Development ice around Orillia or Gravenhurst.
 - Prospect lists in the coaches app rank by loyalty and closeness; beginners are left out; level mix shown per team.
 - **Open (from Oct 26):** the 2013s have no 2027 team. Decide what to tell those families (a fifth team, another program, or a note from Jake). Silence is the worst option.
