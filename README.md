@@ -35,6 +35,6 @@ Both apps share one Supabase database (hm-roster-live) and deploy through Netlif
 
 ## At the computer (open items from the Dec 1 clean-up)
 - ~~Export the database's current structure~~ Done Dec 1: db/schema-2026-12-01.md. Row-level security and private buckets checked the same day. The old SQL files can go (SQL-LOG.md).
-- Copy the live Gmail scripts and Supabase functions into this repo (folder `scripts/`).
+- Copy the live Gmail scripts and Supabase functions into this repo (folder `scripts/`). Started Dec 27: scripts/notify/index.ts (the push alert function). Still to copy: Gmail scripts, inbox-receive, shopify-orders, invite-staff.
 - Set up the private "HM Finance" folder in the info@ Drive.
 - Move Jake's signature to private storage.

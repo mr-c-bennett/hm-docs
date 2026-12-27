@@ -115,6 +115,8 @@ Written 2026-12-01 from the PM boards, status docs and file headers. "Run" means
 | Nov 26 | hm-admin-24-cert-read-admins.sql | Admins can open the insurance certificate | Run |
 | Dec 3 | hm-admin-25-coach-roles.sql (project files coach-pay/) | Solo head coach, hours per day, solo prep (cost_settings); mileage distance, default 40 km each way (admin_settings) | Run (Dec 3) |
 | Dec 3 | hm-admin-26-mileage-rules-trips.sql (project files coach-pay/) | Each coach's own mileage rule (staff.km_rule, km_rate_after, km_tier_km); table mileage_trips (partners only) | Run (Dec 3) |
+| Dec 27 | sql/hm-follow-done-1.sql | staff_items.done_pinged_at (null = the giver is owed a "follow-up done" ping); alert type follow_done (off); hm_item_done marks it | Run Dec 27 |
+| Dec 27 | sql/hm-follow-done-2.sql | hm_notify_flush also wakes notify for owed done pings; hm_item_done: undo + re-tick never pings twice; follow_done switched on. Run before deploying scripts/notify/index.ts | Not run yet |
 
 ## Ads
 | Date | File | What it did | Status |
